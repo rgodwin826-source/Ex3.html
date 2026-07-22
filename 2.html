@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Shopping Store</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(90deg, #9c27b0, #0d47a1);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* TOP CATEGORY CARDS */
+.top-categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.category-card {
+    height: 240px;
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+.category-card h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+.category-card img {
+    width: 80%;
+    height: 190px;
+    object-fit: contain;
+}
+
+.mobile-card {
+    background: #eaf7ff;
+}
+
+.tshirt-card {
+    background: #fff0f3;
+}
+
+.pen-card {
+    background: #fffbe5;
+}
+
+/* PRODUCT SECTION */
+.product-section {
+    background: white;
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 22px;
+    margin: 0 0 10px;
+    color: #174ea6;
+}
+
+.tshirt-title {
+    color: #176b35;
+}
+
+.pen-title {
+    color: #e67e00;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.product {
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product h3 {
+    margin: 5px;
+    font-size: 16px;
+}
+
+/* VIDEO */
+.video-container {
+    margin-top: 10px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 120px;
+    border: none;
+}
+
+/* DRAG AND DROP */
+.bottom-section {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+.cart {
+    background: #fff0f3;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 250px;
+}
+
+.cart h2 {
+    text-align: center;
+    color: #d32f2f;
+}
+
+.drop-area {
+    height: 170px;
+    border: 2px dashed #d32f2f;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #555;
+}
+
+.cart-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:white;
+    border:1px solid #ccc;
+    border-radius:8px;
+    padding:10px;
+    margin:10px 0;
+}
+
+.cart-item img{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+}
+
+.cart-item p{
+    margin:0;
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* ORDER FORM */
+.order-form {
+    background: #faf0ff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.order-form h2 {
+    text-align: center;
+    color: #6a1b9a;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.form-group label {
+    width: 100px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background: #6a1b9a;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #4a148c;
+}
+
+.place-order {
+    display: block;
+    margin: 10px auto 0;
+}
+
+/* LOCATION BUTTON */
+.location {
+    text-align: center;
+    padding: 10px;
+}
+
+.location button {
+    background: #174ea6;
+    font-size: 16px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    header {
+        font-size: 25px;
+    }
+
+    .top-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    ONLINE SHOPPING STORE
+</header>
+
+<!-- TOP CATEGORIES -->
+<div class="top-categories">
+
+    <div class="category-card mobile-card">
+        <h2 style="color:#174ea6;">MOBILE PHONES</h2>
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+             alt="Mobile Phone">
+    </div>
+
+    <div class="category-card tshirt-card">
+        <h2 style="color:#d32f2f;">T-SHIRTS</h2>
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+             alt="T-Shirt">
+    </div>
+
+    <div class="category-card pen-card">
+        <h2 style="color:#e67e00;">PENS</h2>
+        <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe"
+             alt="Pen">
+    </div>
+
+</div>
+
+
+<!-- MOBILE PHONES -->
+<div class="product-section">
+
+<h2 class="section-title">MOBILE PHONES</h2>
+
+<div class="products">
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Samsung Galaxy A15">
+
+        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97">
+
+        <h3>Samsung Galaxy A15</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="iQOO Z9 5G">
+
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+        <h3>iQOO Z9 5G</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Realme Narzo 70">
+
+        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97">
+
+        <h3>Realme Narzo 70</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+
+<!-- T-SHIRTS -->
+<div class="product-section">
+
+<h2 class="section-title tshirt-title">T-SHIRTS</h2>
+
+<div class="products">
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Never Give Up Tee">
+
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+
+        <h3>Never Give Up Tee</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Believe Tee">
+
+        <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1">
+
+        <h3>Believe Tee</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Good Vibes Tee">
+
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+
+        <h3>Good Vibes Tee</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+
+<!-- PENS -->
+<div class="product-section">
+
+<h2 class="section-title pen-title">PENS</h2>
+
+<div class="products">
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Parker IM Pen">
+
+        <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe">
+
+        <h3>Parker IM</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Reynolds Trimax">
+
+        <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd">
+
+        <h3>Reynolds Trimax</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+
+    <div class="product"
+         draggable="true"
+         ondragstart="drag(event)"
+         data-name="Cello Gripper">
+
+        <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe">
+
+        <h3>Cello Gripper</h3>
+
+        <div class="video-container">
+            <video width="180" controls>
+                <source src="vid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div class="bottom-section">
+
+    <!-- CART -->
+    <div class="cart">
+
+        <h2>SHOPPING CART</h2>
+
+        <div id="cart"
+             class="drop-area"
+             ondrop="drop(event)"
+             ondragover="allowDrop(event)">
+
+            <span id="cartMessage">
+                🛒<br><br>
+                Drag items here to add to cart
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER FORM -->
+    <div class="order-form">
+
+        <h2>ORDER FORM</h2>
+
+        <form onsubmit="placeOrder(event)">
+
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone:</label>
+                <input type="tel"
+                       placeholder="Enter your phone number"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Address:</label>
+                <input type="text"
+                       placeholder="Enter your address"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Payment:</label>
+
+                <select required>
+                    <option value="">-- Select Payment Method --</option>
+                    <option>Cash on Delivery</option>
+                    <option>UPI</option>
+                    <option>Credit Card</option>
+                    <option>Debit Card</option>
+                </select>
+
+            </div>
+
+            <button class="place-order"
+                    type="submit">
+                PLACE ORDER
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- LOCATION -->
+<div class="location">
+
+    <button onclick="showLocation()">
+        📍 SHOW STORE LOCATION
+    </button>
+
+    <p id="locationDisplay" style="margin-top:8px;font-weight:bold;color:#174ea6;"></p>
+
+</div>
+
+
+<script>
+// Allow dropping
+function allowDrop(event) {
+    event.preventDefault();
+}
+
+// Drag product
+function drag(event) {
+
+    // Get the dragged product
+    let product = event.currentTarget;
+
+    // Get product name
+    let name = product.getAttribute("data-name");
+
+    // Get product image
+    let image = product.querySelector("img").src;
+
+    // Store both values
+    event.dataTransfer.setData("name", name);
+    event.dataTransfer.setData("image", image);
+}
+
+// Drop into cart
+function drop(event) {
+
+    event.preventDefault();
+
+    let name = event.dataTransfer.getData("name");
+    let image = event.dataTransfer.getData("image");
+
+    let cart = document.getElementById("cart");
+
+    // Remove message
+    let msg = document.getElementById("cartMessage");
+    if (msg) msg.remove();
+
+    // Create cart item
+    let item = document.createElement("div");
+    item.className = "cart-item";
+
+    item.innerHTML = `
+        <img src="${image}" width="80" height="80">
+        <p><b>${name}</b></p>
+    `;
+
+    cart.appendChild(item);
+}
+
+// Place Order
+function placeOrder(event) {
+    event.preventDefault();
+    alert("🎉 Order placed successfully!");
+}
+
+// Location
+function showLocation() {
+    const out = document.getElementById('locationDisplay');
+    if (!navigator.geolocation) {
+        out.innerText = 'Geolocation is not supported by your browser.';
+        return;
+    }
+
+    out.innerText = 'Locating…';
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            out.innerText = 'Latitude: ' + lat + '    Longitude: ' + lon;
+        },
+        function (error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    out.innerText = 'Permission denied. Please allow location access.';
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    out.innerText = 'Position unavailable.';
+                    break;
+                case error.TIMEOUT:
+                    out.innerText = 'Location request timed out.';
+                    break;
+                default:
+                    out.innerText = 'An unknown error occurred.';
+                    break;
+            }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+}
+</script>
+
+</body>
+</html>
